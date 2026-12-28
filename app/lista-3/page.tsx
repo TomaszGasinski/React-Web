@@ -1,0 +1,2 @@
+// React + Node.js/Next.js: Lista nr 3 — strona pod adresem /lista-3.
+// Formularz dodawania książki (tytuł, autor) oraz lista książek z usuwaniem komunikująca się z backendem /api/books.
