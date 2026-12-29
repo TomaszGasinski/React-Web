@@ -1,15 +1,9 @@
 /* Style globalne ładowane raz w app/layout.tsx — obowiązują na wszystkich podstronach projektu. */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
 html {
@@ -26,17 +20,11 @@ body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
+  background-color: #f3f4f6;
+  color: #1f2937;
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
 a {
@@ -44,8 +32,68 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+
+
+/* --- Pasek nawigacji (Navbar) --- */
+
+.main-header {
+  background-color: #3730a3; /* indygo */
+  color: #ffffff;
+  padding: 16px 24px;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-title {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-nav .tab {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 400;
+  padding: 4px 14px;
+  white-space: nowrap;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.header-nav .tab + .tab {
+  border-left: 1px solid #ffffff;
+}
+
+.header-nav .tab:hover {
+  opacity: 1;
+}
+
+.header-nav .tab.tab-active {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* --- Główny kontener podstron --- */
+
+.container {
+  max-width: 1100px;
+  width: 100%;
+  margin: 32px auto;
+  padding: 0 24px;
+  flex: 1;
 }
