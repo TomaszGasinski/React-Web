@@ -31,22 +31,53 @@ const INITIAL_STUDENT_FORM: StudentForm = {
     email: "",
     yearOfStudy: 1,
     birthMonth: "styczeń",
-    favouriteColor: "ffffff",
+    favouriteColor: "#ffffff",
     favouriteSport: [],
 };
 
 
 // Podstawowe pole wyboru:
-function BasicInputField() {
+interface FormInputFieldProps {
+    label: string;
+    type?: string;
+    placeholder: string;
+    value: string;
+    onChange: (newValue: string) => void;
+}
+
+function FormInputField({label, type = "text", placeholder, value, onChange}: FormInputFieldProps) {
     return (
-        <input />
+        <div className="field">
+            <label>{label}</label>
+            <input
+                type={type}
+                placeholder={placeholder}
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                required
+            />
+        </div>
     );
 }
 
+
+
 export default function FirstListPage() {
+    const [form, setForm] = useState<StudentForm>(INITIAL_STUDENT_FORM);
+
     return (
-        <h1 className={}>
-            Formularz pobierający dane studenta
-        </h1>
-    )
+        <section className="form-card">
+            <header className="form-header">
+                <h2>Formularz pobierający dane studenta</h2>
+            </header>
+            <form className="form-container">
+                <FormInputField
+                    label="Imię"
+                    placeholder="Wpisz imię"
+                    value={form.name}
+                    onChange={(val) => setForm({ ...form, name: val})}
+                />
+            </form>
+        </section>
+    );
 }
