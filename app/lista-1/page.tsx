@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import "./lista1.css";
 
 // React: Lista nr 1 — strona pod adresem /lista-1.
 // Formularz danych studenta (8 pól) z przyciskiem "Wyślij", który zapisuje dane do pliku JSON we wskazanej lokalizacji i czyści formularz.
@@ -44,8 +45,8 @@ function BasicInputField() {
 
 export default function FirstListPage() {
     return (
-        <h1>
-            Lista 1 - Formularz pobierający dane studenta
+        <h1 className={}>
+            Formularz pobierający dane studenta
         </h1>
     )
 }
